@@ -1,1 +1,3 @@
-data/blockchain_skills.db
+.DS_Store
+data/
+__pycache__
