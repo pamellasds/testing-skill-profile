@@ -1,0 +1,54 @@
+{
+  "codebook_version": "1.0.0",
+  "source": "LLM-Classification.md, sections 5 and 6 (Especificação técnica — Classificação semântica de Skills utilizando LLM)",
+  "presence": {
+    "A0": "No reference to dynamic software testing.",
+    "A1": "Testing is mentioned, described, or prohibited, but no positive testing prescription exists.",
+    "A2": "The skill positively prescribes software testing, but no testing level can be established.",
+    "A3": "The skill positively prescribes at least one identifiable testing level.",
+    "precedence": "A3 > A2 > A1 > A0",
+    "positive_prescription": "Instructions to recommend, create, execute, maintain, or evaluate dynamic software tests. Conditional instructions count when they prescribe testing under a stated condition. Purely descriptive references and prohibitions do not count.",
+    "not_dynamic_testing": "Static analysis, formal verification, gas reporting, deployment checks, and ordinary operational validation must not automatically be interpreted as dynamic software testing."
+  },
+  "levels": {
+    "UNIT": {
+      "U1": {"basis": "EXPLICIT", "definition": "Explicit prescription of unit testing."},
+      "U2": {"basis": "BEHAVIORAL", "definition": "Behavioral evidence of testing a delimited software unit, verifying its behavior, and controlling the scope of its dependencies."},
+      "examples": "Isolated functions, methods, modules, and smart contract behavior with controlled dependencies.",
+      "do_not_infer_from": "A testing framework, a test runner, fuzzing, or a single smart contract reference alone."
+    },
+    "INTEGRATION": {
+      "I1": {"basis": "EXPLICIT", "definition": "Explicit prescription of integration testing."},
+      "I2": {"basis": "BEHAVIORAL", "definition": "Behavioral evidence of identifiable components, actual interaction or a verifiable interface contract, and verification of that interaction."},
+      "examples": "Interactions between smart contracts, backend services and blockchain nodes, event consumers and contracts, or consumer-provider interface contracts.",
+      "do_not_infer_from": "Mainnet forks, RPC endpoints, testnets, or multiple components mentioned without interaction verification."
+    },
+    "E2E": {
+      "E1": {"basis": "EXPLICIT", "definition": "Explicit prescription of end-to-end testing."},
+      "E2": {"basis": "BEHAVIORAL", "definition": "Behavioral evidence of an external entry point, a complete system flow, relevant system boundaries, and an observable final result."},
+      "examples": "A complete dApp transaction flow from user or API input through blockchain execution to final state verification.",
+      "do_not_infer_from": "UI testing, Playwright, Cypress, transaction execution, or testnet usage alone."
+    }
+  },
+  "level_states": {
+    "YES": "Sufficient textual evidence supports the level.",
+    "NO": "The supplied content was evaluated and does not provide sufficient evidence for that specific level.",
+    "UNCERTAIN": "A plausible level is supported by ambiguous or contradictory evidence that cannot be resolved from the supplied content."
+  },
+  "evidence_basis": {
+    "EXPLICIT": "Level explicitly prescribed (U1, I1, E1).",
+    "BEHAVIORAL": "Level identified by the described behavior (U2, I2, E2).",
+    "BOTH": "Explicit and behavioral evidence; rule lists both identifiers separated by a comma, e.g. \"U1,U2\".",
+    "NONE": "No level classification basis applies (used for PRESENCE evidence)."
+  },
+  "general_rules": {
+    "G1": "Tools, techniques, runners, and environments do not determine testing levels.",
+    "G2": "Pure prohibitions do not count as positive prescriptions. Conditional positive instructions may count.",
+    "G3": "If an explicitly declared level contradicts the described behavior, assign UNCERTAIN to the affected level unless another independent evidence supports it.",
+    "G4": "Do not automatically propagate E2E to INTEGRATION or UNIT. Each positive level requires its own justification.",
+    "G5": "Static analysis and formal verification alone are not dynamic software testing. Record non_dynamic=true when such activities are prescribed.",
+    "G6": "If the content is incomplete or cannot be evaluated, report INCOMPLETE or ERROR. Never replace missing analysis with negative labels.",
+    "G7": "Aggregate all evidence at the skill level. Multiple positive testing levels are allowed.",
+    "techniques": "Fuzzing, invariant testing, property-based testing, mutation testing, smoke testing, regression testing, and contract testing are not automatically testing levels. Classify them only when their scope satisfies the corresponding codebook rule. Distinguish API contract testing from smart contract testing."
+  }
+}
